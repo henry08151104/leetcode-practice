@@ -1,17 +1,16 @@
 class Solution:
     def pivotIndex(self, nums: list[int]) -> int:
-        left_list = [0]
+        left_sum = 0
         total = sum(nums)
 
         for i in range(len(nums)):
-            left_list.append(left_list[i] + nums[i])
-            if total - left_list[i] - nums[i] == left_list[i]:
+            if total - left_sum - nums[i] == left_sum:
                 return i
+            left_sum += nums[i]
             
         return -1
         
-
 if __name__ == "__main__":
     a = Solution()
-    result = a.pivotIndex([2,1,-1])
+    result = a.pivotIndex([1,7,3,6,5,6])
     print(result)
