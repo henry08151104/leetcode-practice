@@ -15,9 +15,6 @@ class Solution:
 
         return [list(set1 - set2), list(set2 - set1)]
 
-
-
-
 if __name__ == "__main__":
     a = Solution()
     result = a.findDifference([1, 2, 3, 3], [1, 1, 2, 2])
